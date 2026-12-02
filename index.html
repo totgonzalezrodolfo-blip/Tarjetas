@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tarjeta de Presentación — Rodolfo Tot</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f3f5f7;
+      padding: 20px;
+      color: #1f2937;
+    }
+    .wrapper {
+      width: 100%;
+      max-width: 720px;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      padding: 28px;
+    }
+    .card-signature {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 24px;
+      background: #ffffff;
+    }
+    .info-col h1 {
+      font-size: 1.35rem;
+      color: #0b2545;
+      margin-bottom: 4px;
+    }
+    .info-col .role {
+      font-size: 1rem;
+      color: #374151;
+      margin-bottom: 14px;
+    }
+    .details {
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+    .details strong {
+      color: #111827;
+      display: inline-block;
+      min-width: 68px;
+    }
+    .details a {
+      color: #0097b2;
+      text-decoration: none;
+    }
+    .details a:hover {
+      text-decoration: underline;
+    }
+    .divider {
+      width: 1px;
+      align-self: stretch;
+      background: #e5e7eb;
+    }
+    .brand-col {
+      text-align: center;
+      min-width: 220px;
+    }
+    .logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+    .logo-ring {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: conic-gradient(from 45deg, #e11d48, #f59e0b, #10b981, #0097b2, #4f46e5, #e11d48);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .logo-ring::after {
+      content: "";
+      width: 20px;
+      height: 20px;
+      background: #ffffff;
+      border-radius: 50%;
+    }
+    .brand-text {
+      text-align: left;
+    }
+    .brand-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #0097b2;
+      line-height: 1;
+    }
+    .brand-title span {
+      display: block;
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+      margin-bottom: 2px;
+    }
+    .slogan {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #0b2545;
+      letter-spacing: 0.6px;
+      margin-top: 6px;
+    }
+    .social-row {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #111827;
+    }
+    .social-icons {
+      display: inline-flex;
+      gap: 5px;
+    }
+    .social-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      background: #8c8c8c;
+      color: #ffffff;
+      font-size: 0.72rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .contact-prompt {
+      margin-top: 22px;
+      padding: 18px 20px;
+      border-radius: 10px;
+      background: #eef9fb;
+      border: 1px solid #bfeaf0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .contact-prompt p {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #0b2545;
+    }
+    .btn-save {
+      background: #0097b2;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 20px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .btn-save:hover {
+      background: #007a91;
+    }
+    @media (max-width: 600px) {
+      .divider { display: none; }
+      .card-signature { justify-content: flex-start; }
+      .brand-col { text-align: left; }
+      .social-row { justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <section class="card-signature" aria-label="Tarjeta de presentación">
+      <div class="info-col">
+        <h1>Rodolfo Tot</h1>
+        <div class="role">Coordinador de Informatica</div>
+        <div class="details">
+          <div><strong>EMAIL:</strong> <a href="mailto:informatica05@opticasdeluxe.com">informatica05@opticasdeluxe.com</a></div>
+          <div><strong>PBX:</strong> <a href="tel:+50241614087">4161-4087</a> &nbsp;&nbsp;<strong>EXT:</strong> 1227</div>
+          <div><strong>WEB:</strong> <a href="https://www.OpticasDELUXE.com" target="_blank" rel="noopener">www.OpticasDELUXE.com</a></div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="brand-col">
+        <div class="logo-wrap">
+          <div class="logo-ring" aria-hidden="true"></div>
+          <div class="brand-text">
+            <div class="brand-title"><span>ÓPTICAS</span>DELUXE</div>
+          </div>
+        </div>
+        <div class="slogan">EXPLORA UNA NUEVA VISIÓN</div>
+        <div class="social-row">
+          <span>@OpticasDELUXE</span>
+          <span class="social-icons" aria-hidden="true">
+            <span class="social-badge">IG</span>
+            <span class="social-badge">f</span>
+            <span class="social-badge">X</span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-prompt">
+      <p>¿Quieres agregar a Rodolfo Tot a tus contactos?</p>
+      <button class="btn-save" type="button" onclick="descargarVCard()">
+        Sí, agregar a contactos
+      </button>
+    </section>
+  </div>
+
+  <script>
+    function descargarVCard() {
+      const vcard = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        "N:Tot;Rodolfo;;;",
+        "FN:Rodolfo Tot",
+        "ORG:Ópticas DELUXE",
+        "TITLE:Coordinador de Informática",
+        "TEL;TYPE=WORK,VOICE:+50241614087",
+        "EMAIL;TYPE=PREF,INTERNET:informatica05@opticasdeluxe.com",
+        "URL:https://www.OpticasDELUXE.com",
+        "NOTE:PBX 4161-4087 Ext. 1227 | @OpticasDELUXE | Explora una nueva visión",
+        "END:VCARD"
+      ].join("\n");
+
+      const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "Rodolfo_Tot_Opticas_DELUXE.vcf";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
