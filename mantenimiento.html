@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Actualización de equipos – Ópticas DeLuxe</title>
+<style>
+:root{--bg:#f2f5f7;--panel:#fff;--ink:#1d2b33;--muted:#5d6b73;--brand:#00a3c4;--brand-ink:#fff;--line:#cfdae0;--ok:#1b8a4b;--warn:#b26a00;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10181c;--panel:#18242a;--ink:#eaf1f4;--muted:#9fb0b8;--brand:#2cc3e3;--brand-ink:#06242c;--line:#2d3e46;--ok:#4cd283;--warn:#f0b04a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:560px;margin:0 auto;padding:16px 14px 40px}
+h1{font-size:1.25rem;margin:4px 0 2px}.sub{color:var(--muted);margin:0 0 16px;font-size:.9rem}
+fieldset,details,.rec{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 14px}
+legend,summary{font-weight:650;padding:0 4px}summary{cursor:pointer;padding:2px 0}
+label{display:block;font-size:.85rem;color:var(--muted);margin:10px 0 0}
+input,select,textarea{display:block;width:100%;margin-top:4px;padding:12px;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--brand);outline-offset:1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;gap:10px;align-items:center;margin:8px 0;color:var(--ink);font-size:1rem}.chk input{width:22px;height:22px;margin:0}
+.btn{display:block;width:100%;padding:15px;border:0;border-radius:12px;font:inherit;font-weight:650;background:var(--brand);color:var(--brand-ink);cursor:pointer}
+.btn.sec{background:transparent;color:var(--ink);border:1.5px solid var(--line);padding:10px;font-weight:600}
+.rec b{display:block}.rec small{color:var(--muted)}.st{font-weight:650;font-size:.85rem}.st.p{color:var(--warn)}.st.e{color:var(--ok)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+h2{font-size:1.05rem;margin:24px 0 10px}
+</style></head><body><main>
+<h1>Actualización de equipos</h1>
+<p class="sub">Ópticas DeLuxe · Informática. Llena los datos de cada tienda y envíalos al terminar.</p>
+<form id="f" autocomplete="off">
+<fieldset><legend>Visita</legend>
+<label>Técnico<input id="tec" required placeholder="Tu nombre"></label>
+<label>Tienda<select id="tienda" required></select></label>
+<label>Fecha<input id="fecha" type="date" required></label></fieldset>
+<fieldset><legend>Máquina principal</legend><div id="pp"></div></fieldset>
+<details><summary>Máquina secundaria (si la tienda tiene)</summary><div id="ss"></div></details>
+<fieldset><legend>Trabajo realizado</legend>
+<label class="chk"><input type="checkbox" name="trab" value="Limpieza"> Limpieza</label>
+<label class="chk"><input type="checkbox" name="trab" value="Formateo"> Formateo</label>
+<label class="chk"><input type="checkbox" name="trab" value="Cableado"> Cableado</label>
+<label class="chk"><input type="checkbox" name="trab" value="Cambio a SSD"> Cambio de disco a SSD</label>
+<label>Notas u observaciones<textarea id="notas" rows="3" placeholder="Opcional"></textarea></label></fieldset>
+<button class="btn" type="submit">Guardar y enviar</button>
+</form>
+<h2>Registros guardados en este teléfono</h2>
+<div id="lista"></div>
+<datalist id="cpus"><option value="Core i3-4130"><option value="Core i3-6100"><option value="Core i3-7100"><option value="Core i3-8100"><option value="Core i3-9100"><option value="Core i3-10100"><option value="Core i5-6500T"><option value="Core i5-6600"><option value="Celeron G1820"><option value="Pentium G2030"></datalist>
+</main>
+<script>
+const CFG={WHATSAPP:"",ENDPOINT:""}; // WHATSAPP: número con código de país (ej. 50255551234). ENDPOINT: opcional, Hoja de Google.
+const T=[[3, "Walmart Norte"], [4, "Miraflores"], [6, "El Naranjo"], [7, "Montserrat"], [8, "Mix San Cristobal"], [9, "El Encinal"], [11, "San Lucas/ Las Puertas"], [12, "Centra Norte"], [14, "Santa Clara"], [17, "Cayalá"], [19, "Chimaltenango"], [21, "Amatitlán"], [22, "Villa Hermosa"], [23, "Pacific Center"], [25, "Alamos"], [26, "Proceres"], [29, "Naranjo Mall"], [30, "Milpas Altas"], [31, "Las Americas"], [32, "Kiosco Americas"], [33, "Portales"], [34, "Peri Roosevelt"], [35, "Metro Centro Villa Nueva"], [36, "Atanasio"], [37, "Kiosco Miraflores"], [39, "Oakland"], [40, "SanKriss Mall"], [41, "Pradera Concepcion"], [45, "Pradera Vistares"], [101, "Coban"], [103, "Santa Lucia"], [104, "Retalhuleu"], [105, "Zacapa"], [106, "Kiosko Solé Coban"], [107, "Palin"], [108, "Chiquimula"], [109, "Pradera Xela"], [111, "Inter Plaza Xela"], [113, "Gran Carcha"], [114, "Plaza Barberena"], [115, "Pradera Huehuetenango"], [116, "Pradera Chimaltenango"], [117, "Metroplaza Jutiapa"], [118, "Plaza Americas Mazatenango"], [119, "Mundo Maya Peten"], [120, "Pradera Pto. Barrios"], [121, "Panajachel"], [122, "Pradera Escuintla"], [123, "SantaLu"], [124, "Coatepeque"], [125, "Kiosco Zacapa"], [126, "El Encuentro"], [127, "Los altos Totonicapa"], [128, "Telares Antigua"], [130, "Pradera Zacapa"], [131, "Los Celajes"]];
+const WIN=["Windows 11 Pro","Windows 10 Pro","Windows 10 Home","Windows 8.1","Windows 7 Pro","Otro"],RAM=["2 GB","4 GB","6 GB","8 GB","12 GB","16 GB","32 GB"];
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const opt=a=>a.map(x=>`<option>${x}</option>`).join(""),ph='<option value="">Elegir…</option>';
+const db={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const eq=(p,r)=>`<label>Windows<select id="${p}win" ${r}>${ph}${opt(WIN)}</select></label>
+<label>Procesador<input id="${p}cpu" list="cpus" placeholder="Ej. Core i3-9100" ${r}></label>
+<label>Frecuencia (GHz)<input id="${p}ghz" inputmode="decimal" placeholder="Ej. 3.60" ${r}></label>
+<div class="two"><label>Disco duro<select id="${p}hd" ${r}>${ph}<option>SSD</option><option>HDD</option></select></label>
+<label>RAM<select id="${p}ram" ${r}>${ph}${opt(RAM)}</select></label></div>
+<label>Sistema<select id="${p}bits" ${r}>${ph}<option>64 Bits</option><option>32 Bits</option></select></label>`;
+$("pp").innerHTML=eq("p","required");$("ss").innerHTML=eq("s","");
+$("tienda").innerHTML=ph+T.map(t=>`<option value="${t[0]}">${t[0]} · ${esc(t[1])}</option>`).join("");
+const hoy=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const fmt=f=>f.split("-").reverse().join("/");
+$("tec").value=db.get("tec","");$("fecha").value=hoy();
+const rd=p=>({win:$(p+"win").value,cpu:$(p+"cpu").value.trim(),ghz:$(p+"ghz").value.trim().replace(",","."),hd:$(p+"hd").value,ram:$(p+"ram").value,bits:$(p+"bits").value});
+const line=m=>m.win?[m.win,m.cpu,m.ghz+" Ghz",m.hd,m.ram,m.bits].join(" | "):"";
+const cols=["Fecha","Tecnico","No. Tienda","Tienda","Windows","Procesador","Frec. Procesador","Disco Duro","Ram","Version de Sistema","windwos2","procesador2","frecuencia2","Disco duro2","Ram2","version sistema 2","Limpieza","Formateo","Cableado","Mantenimiento"];
+function row(r){const p=r.p,s=r.s.win?r.s:{},f=fmt(r.fecha),t=r.trab,
+ m=[t.filter(x=>x!=="Limpieza"&&x!=="Formateo"&&x!=="Cableado").join(", "),r.notas].filter(Boolean).join(": ");
+ return[f,r.tec,r.no,r.tienda,p.win,p.cpu,p.ghz+" Ghz",p.hd,p.ram,p.bits,s.win,s.cpu,s.ghz?s.ghz+" Ghz":"",s.hd,s.ram,s.bits,
+ t.includes("Limpieza")?f:"",t.includes("Formateo")?f:"",t.includes("Cableado")?f:"",m].map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(",")}
+const msg=r=>`*Actualización de equipos*\nTienda: ${r.no} · ${r.tienda}\nFecha: ${fmt(r.fecha)} · Técnico: ${r.tec}\nPrincipal: ${line(r.p)}`+(r.s.win?`\nSecundaria: ${line(r.s)}`:"")+(r.trab.length?`\nTrabajo: ${r.trab.join(", ")}`:"")+(r.notas?`\nNotas: ${r.notas}`:"");
+async function send(list){
+ const csv="\uFEFF"+[cols.map(c=>`"${c}"`).join(","),...list.map(row)].join("\r\n"),
+ name=`equipos_${list[0].fecha}_${list.length>1?list.length+"_tiendas":"tienda_"+list[0].no}.csv`,
+ file=new File([csv],name,{type:"text/csv"}),text=list.map(msg).join("\n\n");
+ try{
+  if(CFG.ENDPOINT)list.forEach(r=>fetch(CFG.ENDPOINT,{method:"POST",mode:"no-cors",body:JSON.stringify(row(r))}).catch(()=>{}));
+  if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],text,title:"Actualización de equipos"});
+  else{const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=name;document.body.appendChild(a);a.click();a.remove();
+   window.open(`https://wa.me/${CFG.WHATSAPP}?text=${encodeURIComponent(text)}`,"_blank")}
+  const ids=list.map(r=>r.id);db.set("recs",db.get("recs",[]).map(r=>ids.includes(r.id)?{...r,env:true}:r));draw();
+ }catch(e){if(e.name!=="AbortError")alert("No se pudo enviar. El registro quedó guardado, inténtalo de nuevo.")}
+}
+function draw(){const L=db.get("recs",[]).slice().reverse(),pend=L.filter(r=>!r.env);
+ $("lista").innerHTML=(L.length?"":'<p class="sub">Aún no hay registros.</p>')+
+ (pend.length>1?`<button class="btn" id="all" style="margin-bottom:12px">Enviar los ${pend.length} pendientes juntos</button>`:"")+
+ L.map(r=>`<div class="rec"><b>${esc(r.no)} · ${esc(r.tienda)}</b><small>${fmt(r.fecha)} · ${esc(r.tec)}</small><br>
+ <span class="st ${r.env?"e":"p"}">${r.env?"Enviado":"Pendiente de enviar"}</span>
+ <div class="acts"><button class="btn sec" data-s="${r.id}">${r.env?"Reenviar":"Enviar"}</button><button class="btn sec" data-d="${r.id}">Borrar</button></div></div>`).join("");
+ if($("all"))$("all").onclick=()=>send(pend.slice().reverse())}
+$("lista").onclick=e=>{const s=e.target.dataset.s,d=e.target.dataset.d,L=db.get("recs",[]);
+ if(s)send(L.filter(r=>r.id==s));
+ if(d&&confirm("¿Borrar este registro del teléfono?")){db.set("recs",L.filter(r=>r.id!=d));draw()}};
+$("f").onsubmit=e=>{e.preventDefault();
+ const s=rd("s");if(s.win&&Object.values(s).some(v=>!v)){alert("Completa todos los datos de la máquina secundaria o déjala vacía.");$("ss").parentElement.open=true;return}
+ const r={id:Date.now(),fecha:$("fecha").value,tec:$("tec").value.trim(),no:$("tienda").value,tienda:T.find(t=>t[0]==$("tienda").value)[1],
+  p:rd("p"),s:s.win?s:{},trab:[...document.querySelectorAll("[name=trab]:checked")].map(c=>c.value),notas:$("notas").value.trim(),env:false};
+ db.set("tec",r.tec);db.set("recs",[...db.get("recs",[]),r]);
+ $("f").reset();$("tec").value=r.tec;$("fecha").value=hoy();$("ss").parentElement.open=false;draw();send([r])};
+draw();
+</script></body></html>
